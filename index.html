@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetMatch - Find Your Fur-ever Friend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🐾 PetMatch</div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#pets">Pets</a></li>
+            <li><a href="#stats">Statistics</a></li>
+            <li><a href="#location">Shelters</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>Find Your Fur-ever Friend 🐶🐱</h1>
+
+            <p>
+                Adopt. Love. Rescue.
+                Discover adorable companions waiting for a loving home.
+            </p>
+
+            <button class="hero-btn" onclick="openModal()">
+                Adopt Now
+            </button>
+
+            <button class="hero-btn secondary" onclick="getLocation()">
+                Find Nearby Shelters
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Flexbox Layout -->
+    <section class="pets-section" id="pets">
+
+        <h2>Meet Our Cuties 🐾</h2>
+
+        <div class="pet-container">
+
+            <div class="pet-card">
+                <div class="pet-img">🐶</div>
+
+                <h3>Bruno</h3>
+
+                <p>Golden Retriever</p>
+
+                <p>Age: 2 Years</p>
+            </div>
+
+            <div class="pet-card">
+                <div class="pet-img">🐱</div>
+
+                <h3>Luna</h3>
+
+                <p>Persian Cat</p>
+
+                <p>Age: 1 Year</p>
+            </div>
+
+            <div class="pet-card">
+                <div class="pet-img">🐰</div>
+
+                <h3>Snowy</h3>
+
+                <p>White Rabbit</p>
+
+                <p>Age: 8 Months</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Grid Layout -->
+    <section class="stats-section" id="stats">
+
+        <h2>PetMatch Impact 🌸</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <h3>120+</h3>
+                <p>Pets Adopted</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Shelters</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>300+</h3>
+                <p>Happy Families</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>25+</h3>
+                <p>Volunteers</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HTML5 API -->
+    <section class="location-section" id="location">
+
+        <h2>Find Nearby Shelters 📍</h2>
+
+        <button class="location-btn" onclick="getLocation()">
+            Get My Location
+        </button>
+
+        <p id="locationText"></p>
+
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+
+        <h2>Become a Pet Hero 💌</h2>
+
+        <p>
+            Ready to give a furry friend a forever home?
+        </p>
+
+        <button class="hero-btn" onclick="openModal()">
+            Start Adoption
+        </button>
+
+    </section>
+
+    <!-- Modal -->
+    <div id="adoptionModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+                &times;
+            </span>
+
+            <h2>Adoption Form 🐾</h2>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Your Name"
+            >
+
+            <input
+                type="email"
+                placeholder="Enter Your Email"
+            >
+
+            <select>
+                <option>Select Pet</option>
+                <option>Bruno</option>
+                <option>Luna</option>
+                <option>Snowy</option>
+            </select>
+
+            <button onclick="saveName()">
+                Submit
+            </button>
+
+            <p id="welcomeMessage"></p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Made with ❤️ by PetMatch Team
+        </p>
+
+        <p>
+            © 2026 PetMatch. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script>
+
+        /* Modal */
+
+        function openModal()
+        {
+            document.getElementById("adoptionModal").style.display = "block";
+        }
+
+        function closeModal()
+        {
+            document.getElementById("adoptionModal").style.display = "none";
+        }
+
+        /* Geolocation API */
+
+        function getLocation()
+        {
+            if(navigator.geolocation)
+            {
+                navigator.geolocation.getCurrentPosition(showPosition);
+            }
+            else
+            {
+                document.getElementById("locationText").innerHTML =
+                "Geolocation is not supported.";
+            }
+        }
+
+        function showPosition(position)
+        {
+            document.getElementById("locationText").innerHTML =
+            "Latitude: "
+            + position.coords.latitude
+            + "<br>Longitude: "
+            + position.coords.longitude;
+        }
+
+        /* Local Storage API */
+
+        function saveName()
+        {
+            var name =
+            document.getElementById("username").value;
+
+            localStorage.setItem("petUser", name);
+
+            document.getElementById("welcomeMessage").innerHTML =
+            "Thank you, " + name +
+            "! We'll contact you soon.";
+        }
+
+        window.onload = function()
+        {
+            var savedName =
+            localStorage.getItem("petUser");
+
+            if(savedName)
+            {
+                document.getElementById("welcomeMessage").innerHTML =
+                "Welcome back, " + savedName + " 🐾";
+            }
+        };
+
+    </script>
+
+</body>
+</html>
